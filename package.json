@@ -1,0 +1,68 @@
+{
+  "name": "unicode-font-maps",
+  "version": "0.1.0",
+  "description": "Zero-dependency maps and helpers for Unicode styled text: bold, italic, script, fraktur, double-struck, circled and more, with correct Letterlike Symbols substitutes for the reserved holes.",
+  "keywords": [
+    "unicode",
+    "fonts",
+    "fancy text",
+    "cursive",
+    "bold",
+    "italic",
+    "text generator",
+    "discord",
+    "instagram",
+    "mathematical alphanumeric symbols",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Miro <hello@fontquill.com>",
+  "homepage": "https://fontquill.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lengxuehx/unicode-font-maps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lengxuehx/unicode-font-maps/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./maps.json": "./data/maps.json"
+  },
+  "files": [
+    "dist",
+    "data",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "npm run build && vitest run",
+    "generate": "python3 scripts/generate-maps.py",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
