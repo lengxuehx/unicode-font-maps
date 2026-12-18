@@ -1,7 +1,8 @@
 {
   "name": "unicode-font-maps",
-  "version": "0.1.0",
-  "description": "Zero-dependency maps and helpers for Unicode styled text: bold, italic, script, fraktur, double-struck, circled and more, with correct Letterlike Symbols substitutes for the reserved holes.",
+  "version": "0.2.0",
+  "mcpName": "io.github.lengxuehx/unicode-font-maps",
+  "description": "Zero-dependency maps, helpers, and a stdio MCP server for Unicode styled text: bold, italic, script, fraktur, double-struck, circled and more, with correct Letterlike Symbols substitutes for the reserved holes.",
   "keywords": [
     "unicode",
     "fonts",
@@ -13,7 +14,9 @@
     "discord",
     "instagram",
     "mathematical alphanumeric symbols",
-    "typescript"
+    "typescript",
+    "mcp",
+    "model-context-protocol"
   ],
   "license": "MIT",
   "author": "Miro <hello@fontquill.com>",
@@ -42,10 +45,14 @@
     },
     "./maps.json": "./data/maps.json"
   },
+  "bin": {
+    "unicode-font-maps": "./dist/mcp.js"
+  },
   "files": [
     "dist",
     "data",
     "docs",
+    "server.json",
     "README.md",
     "LICENSE"
   ],
@@ -54,7 +61,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && tsup --config tsup.mcp.config.ts",
     "test": "npm run build && vitest run",
     "generate": "python3 scripts/generate-maps.py",
     "prepack": "npm run build"
