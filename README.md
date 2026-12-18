@@ -2,7 +2,7 @@
 
 Maps and helper functions for Unicode "styled" text: 𝐛𝐨𝐥𝐝, 𝘪𝘵𝘢𝘭𝘪𝘤, 𝒸𝓊𝓇𝓈𝒾𝓋𝑒, 𝔣𝔯𝔞𝔨𝔱𝔲𝔯, 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜, circled letters and a few more. These styles are not fonts. Each styled letter is a different Unicode character, mostly from the Mathematical Alphanumeric Symbols block, which is why the result can be copied and pasted into places that have no formatting options.
 
-The package has no runtime dependencies and ships ESM, CommonJS and TypeScript types.
+The package has no runtime dependencies and ships ESM, CommonJS, TypeScript types, and a stdio MCP server.
 
 ## Install
 
@@ -42,6 +42,50 @@ Text that is already styled can be restyled directly, because `convert()` maps i
 ```js
 convert('𝐇𝐞𝐥𝐥𝐨', 'fraktur'); // ℌ𝔢𝔩𝔩𝔬
 ```
+
+## MCP Server
+
+The same package is a [Model Context Protocol](https://modelcontextprotocol.io) server. It still has no runtime dependencies. Cursor, Claude Desktop, Claude Code and Codex start it with npx and talk JSON-RPC over stdio. Logs go to stderr. stdout is only protocol messages.
+
+```bash
+npx -y unicode-font-maps
+```
+
+Cursor and Claude Desktop use an `mcpServers` entry. Claude Code takes the same shape.
+
+```json
+{
+  "mcpServers": {
+    "unicode-font-maps": {
+      "command": "npx",
+      "args": ["-y", "unicode-font-maps"]
+    }
+  }
+}
+```
+
+Codex (`config.toml`):
+
+```toml
+[mcp_servers.unicode-font-maps]
+command = "npx"
+args = ["-y", "unicode-font-maps"]
+```
+
+| Tool | What it does |
+| --- | --- |
+| `list_styles` | Lists each style id, display name, category, Unicode block, character coverage count and supported ranges. |
+| `convert_text` | Converts text to one style (`style`), several (`styles`), or every style (`all: true`), and reports what was mapped or left unchanged. |
+| `normalize_text` | Maps styled characters back to plain ASCII. |
+| `strip_unicode_styles` | Alias of `normalize_text`. |
+| `analyze_styled_text` | Counts styled code points, names the styles and blocks, returns the plain equivalent, and adds a screen-reader note. |
+| `inspect_accessibility` | Alias of `analyze_styled_text`. |
+
+`convert_text` example arguments: `{ "text": "Hello", "style": "bold" }`.
+
+Styled letters paste easily and read poorly. The accessibility tools cite FontQuill's [Unicode styled text statistics](https://fontquill.com/data/unicode-styled-text-statistics). The same styles can be tried in the browser at [fontquill.com](https://fontquill.com/). Author: Miro.
+
+The Official MCP Registry name is `io.github.lengxuehx/unicode-font-maps`.
 
 ## API
 
@@ -112,7 +156,7 @@ Screen readers treat these characters inconsistently. In [a 2025 test by Adrian 
 ```bash
 npm install
 npm run build
-npm test
+npm test    # builds, then runs the library tests and the MCP stdio handshake
 python3 scripts/generate-maps.py   # regenerates data/maps.json and checks every code point
 ```
 
